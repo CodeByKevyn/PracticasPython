@@ -56,3 +56,13 @@ canales = ["App", "Cajero", "App", "Sucursal", "App", "Web", "Cajero", "App"]
 Usa un diccionario inicialmente vacío para contar cuántas transacciones se hicieron por cada 
 canal e imprime el resumen final. """
 
+canales = ["App", "Cajero", "App", "Sucursal", "App", "Web", "Cajero", "App"]
+transacciones = {}
+
+for canal in canales:
+    if canal in transacciones:
+        transacciones[canal] = transacciones[canal] + 1
+    else:
+        transacciones[canal] = 1
+
+print(transacciones)
