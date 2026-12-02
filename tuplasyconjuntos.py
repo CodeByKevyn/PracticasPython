@@ -34,7 +34,7 @@ ahorros = set(clientes_ahorros)
 tarjeta = set(clientes_tarjeta)
 
 ambos_productos = ahorros & tarjeta
-cuenta_no_tarjeta = tarjeta - ahorros
+cuenta_no_tarjeta = ahorros - tarjeta 
 total = ahorros | tarjeta
 
 print("clientes que tienen ambos productos al mismo tiemp",ambos_productos)
@@ -60,3 +60,57 @@ porcentaje_fallos = (transacciones_fallidas / total_transacciones) * 100
 alerta = (fecha, porcentaje_fallos)
 
 print(alerta)
+
+""" 3. Detector de fraude por cambio de ciudad (set + len)
+Por seguridad, si una tarjeta de crédito se usa en 3 o más ciudades distintas en un mismo día, se considera
+un patrón sospechoso de clonación.
+Tienes el historial de ciudades donde se registró actividad hoy para una tarjeta:
+ciudades_uso = ["Medellín", "Medellín", "Envigado", "Bogotá", "Medellín", "Cali"]
+
+Usa un conjunto para determinar cuántas ciudades diferentes registró la tarjeta y evalúa con un 
+condicional si se debe bloquear por sospecha de clonación (>= 3 ciudades distintas) o si la actividad es 
+normal. """
+
+ciudades_uso = ["Medellín", "Medellín", "Envigado", "Bogotá", "Medellín", "Cali"]
+ciudades_diferente = set(ciudades_uso)
+conteo = len(ciudades_diferente)
+
+if conteo >= 3:
+    print("actividad sospechosa")
+else:
+    print("Actividad normal")
+
+
+
+""" 4. Auditoría de listas de diccionarios (Integrando todo)
+Recibes los registros de acceso a una plataforma interna durante la mañana:
+
+Python
+accesos = [
+    {"usuario": "ana.p", "modulo": "Creditos"},
+    {"usuario": "juan.m", "modulo": "Ahorros"},
+    {"usuario": "ana.p", "modulo": "Ahorros"},
+    {"usuario": "luis.r", "modulo": "Creditos"},
+    {"usuario": "juan.m", "modulo": "Ahorros"}
+]
+Recorre la lista con un ciclo for para extraer todos los nombres de usuario en una lista,
+ luego convierte esa lista a un conjunto para obtener los usuarios únicos que ingresaron hoy,
+e imprime cuántos fueron y quiénes son. """
+
+accesos = [
+    {"usuario": "ana.p", "modulo": "Creditos"},
+    {"usuario": "juan.m", "modulo": "Ahorros"},
+    {"usuario": "ana.p", "modulo": "Ahorros"},
+    {"usuario": "luis.r", "modulo": "Creditos"},
+    {"usuario": "juan.m", "modulo": "Ahorros"}
+]
+
+usuarios = []
+
+for acceso in accesos:
+     usuarios.append(acceso["usuario"])
+     
+usuarios_unicos = set(usuarios)
+print("Total únicos:", len(usuarios_unicos))
+print("Quiénes son:", usuarios_unicos)
+print(usuarios)
