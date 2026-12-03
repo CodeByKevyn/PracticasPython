@@ -65,3 +65,55 @@ transacciones_crudas = [
 ]
 
 clientes_vip = {"C100", "C300"}
+
+""" Fase 1 """
+def limpiar_transacciones(registros):
+    cantidad_descartados = 0
+    lista_limpia = []
+    for registro in registros:
+        if registro["monto"] <= 0:
+            cantidad_descartados = cantidad_descartados + 1
+        elif registro["monto"] > 0:
+            lista_limpia.append(registro)
+
+    return (lista_limpia,cantidad_descartados)
+
+print(limpiar_transacciones(transacciones_crudas))
+
+limpias, descartados = limpiar_transacciones(transacciones_crudas)
+
+
+def calcular_metricas(registros_limpios):
+    total = 0
+    contador = 0
+    promedio = 0
+    maximo = registros_limpios[0]["monto"]
+    clientes_unicos = set()
+    frecuencias = {}
+    
+    for registro in registros_limpios:
+        if registro["monto"] > 0:
+            total = total + registro["monto"]
+            contador = contador + 1
+            
+        if  registro["monto"] > maximo:
+            maximo = registro["monto"]
+
+        if registro["canal"] in frecuencias:
+            frecuencias[registro["canal"]] = frecuencias[registro["canal"]] + 1
+        else:
+            frecuencias[registro["canal"]] = 1
+
+        clientes_unicos.add(registro["cliente"])
+    promedio = total / contador
+    resultados = {
+        "total": total,
+        "promedio": promedio,
+        "maximo": maximo,
+        "clientes_unicos": len(clientes_unicos),
+        "por_canal": frecuencias
+    }
+    return resultados
+    
+        
+print(calcular_metricas(limpias))

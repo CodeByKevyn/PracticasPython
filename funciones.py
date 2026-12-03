@@ -36,6 +36,25 @@ Si la lista no tiene ningún dato válido (para evitar dividir entre cero), debe
 (Pruébala afuera con [10, -5, 20, 0, 30] y luego con [-1, -8, 0]). """
 
 
+def limpiar_y_promediar(lista):
+    suma = 0
+    cantidad = 0
+    promedio = 0
+    for dato in lista:
+        if dato <= 0:
+            continue
+        elif dato > 0:
+            cantidad = cantidad + 1
+            suma = suma + dato
+    if cantidad == 0:
+        return 0
+            
+    promedio = suma / cantidad
+    return promedio
+
+prueba = limpiar_y_promediar([10, -5, 20, 0, 30])
+print(prueba)
+            
 
 
 
@@ -47,3 +66,21 @@ Debe recorrer la lista y retornar un diccionario con dos claves: "total_aprobado
 (la cantidad de movimientos que superan $5,000,000).
 (Pruébala afuera con [200000, 7500000, 1200000, -50, 9000000, 800000]).
  """
+
+def resumen_transacciones(listaa):
+    suma = 0
+    cantidad = 0
+    diccionario = {"total_aprobado" : 0, "alertas_fraude" : 0}
+    for datos in listaa:
+        if datos > 0 and datos <= 5000000:
+            suma = suma + datos
+        if datos > 5000000:
+            cantidad = cantidad + 1
+    diccionario["total_aprobado"] = suma
+    diccionario["alertas_fraude"] = cantidad
+    return diccionario
+
+print(resumen_transacciones([200000, 7500000, 1200000, -50, 9000000, 800000]))
+
+
+
