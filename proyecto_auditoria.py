@@ -82,7 +82,7 @@ print(limpiar_transacciones(transacciones_crudas))
 
 limpias, descartados = limpiar_transacciones(transacciones_crudas)
 
-
+""" fase 2 """
 def calcular_metricas(registros_limpios):
     total = 0
     contador = 0
@@ -117,3 +117,33 @@ def calcular_metricas(registros_limpios):
     
         
 print(calcular_metricas(limpias))
+
+""" Fase 3: Detector de fraude por ubicuidad (detectar_sospechosos)
+Por seguridad, si un mismo cliente realiza transacciones en 3 o más ciudades distintas en el mismo día, 
+se marca como alerta de clonación.
+Crea una función detectar_sospechosos(registros_limpios) que analice en qué ciudades distintas operó 
+cada cliente.(Pista: puedes crear un diccionario donde cada clave sea el ID del cliente y su valor sea 
+un conjunto set() con las ciudades donde ha operado, por ejemplo: {"C100": {"Medellín", "Envigado",
+ "Bogotá"}}). Retorne una lista con los IDs de los clientes que operaron en 3 o más ciudades distintas. """
+
+def detectar_sospechosos(registros_limpios):
+    ciudades_cliente = {}
+
+    for registro in registros_limpios:
+        cliente = registro["cliente"]
+        ciudad = registro["ciudad"]        
+
+        if cliente in ciudades_cliente:
+            ciudades_cliente[cliente].add(ciudad)
+        else:
+            ciudades_cliente[cliente] = {ciudad}
+
+        sospechosos = []
+
+    for cliente in ciudades_cliente:
+        if len(ciudades_cliente[cliente]) >= 3:
+            sospechosos.append(cliente)
+
+    return sospechosos
+
+    
