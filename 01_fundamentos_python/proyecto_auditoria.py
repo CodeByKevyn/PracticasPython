@@ -78,10 +78,6 @@ def limpiar_transacciones(registros):
 
     return (lista_limpia,cantidad_descartados)
 
-print(limpiar_transacciones(transacciones_crudas))
-
-limpias, descartados = limpiar_transacciones(transacciones_crudas)
-
 """ fase 2 """
 def calcular_metricas(registros_limpios):
     total = 0
@@ -115,17 +111,7 @@ def calcular_metricas(registros_limpios):
     }
     return resultados
     
-        
-print(calcular_metricas(limpias))
-
-""" Fase 3: Detector de fraude por ubicuidad (detectar_sospechosos)
-Por seguridad, si un mismo cliente realiza transacciones en 3 o más ciudades distintas en el mismo día, 
-se marca como alerta de clonación.
-Crea una función detectar_sospechosos(registros_limpios) que analice en qué ciudades distintas operó 
-cada cliente.(Pista: puedes crear un diccionario donde cada clave sea el ID del cliente y su valor sea 
-un conjunto set() con las ciudades donde ha operado, por ejemplo: {"C100": {"Medellín", "Envigado",
- "Bogotá"}}). Retorne una lista con los IDs de los clientes que operaron en 3 o más ciudades distintas. """
-
+"""Fase 3:"""
 def detectar_sospechosos(registros_limpios):
     ciudades_cliente = {}
 
@@ -146,4 +132,25 @@ def detectar_sospechosos(registros_limpios):
 
     return sospechosos
 
-    
+""" Fase 4: Orquestador y reporte ejecutivo (Ejecución principal)
+Afuera de las funciones, llama a tus tres funciones en orden usando los datos iniciales:
+Limpia los datos y desempaqueta la tupla que devuelve la Fase 1.
+Calcula las métricas con los datos limpios.
+Detecta los clientes sospechosos y usa operaciones de conjuntos (&) contra clientes_vip para 
+saber si alguno de los sospechosos es además un cliente VIP.
+Imprime un reporte claro y ordenado en la terminal con todos los resultados. """
+
+limpias, descartados = limpiar_transacciones(transacciones_crudas)
+metricas = calcular_metricas(limpias)
+sospechosos = detectar_sospechosos(limpias)
+sospechosos_vip = set(sospechosos) & clientes_vip
+
+print("=== REPORTE EJECUTIVO DE AUDITORÍA ===")
+print("Registros descartados:", descartados)
+print("Total registros limpios:", len(limpias))
+print("Métricas:", metricas)
+print("Clientes sospechosos:", sospechosos)
+print("Sospechosos VIP:", sospechosos_vip)
+print("\n--- Detalle de transacciones limpias ---")
+for r in limpias:
+    print(r)
