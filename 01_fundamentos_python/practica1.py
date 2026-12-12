@@ -32,7 +32,7 @@ cantidad = 3
 subtotal = precio * cantidad
 cuota = subtotal / 2
 
-print(cuota, subtotal)
+print(cuota,subtotal)
 
 """ Ejercicio 1: El reloj digital (// y %)
 Un partido o película duró exactamente minutos_totales = 195.
