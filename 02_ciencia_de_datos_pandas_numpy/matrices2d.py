@@ -26,6 +26,7 @@ print(transacciones[2, 1])   # 35 (Número exacto: Fila 2, Columna 1)
 print(transacciones[1, :])   # [80 75 90] (Fila completa de Bogotá en 1D)
 print(transacciones[:, 2])   # [60 90 42] (Columna completa de Marzo en 1D)
 
+
 """ Limpieza de lecturas de sensor (Filtro booleano compuesto):
 Un sensor industrial registró estas temperaturas:
 lecturas = np.array([22.5, 23.0, -99.0, 24.1, 22.8, 150.0, 23.4, 22.9])
