@@ -13,10 +13,8 @@ df = pd.DataFrame(cartera)
 
 
 print(df.shape)
-print(df.head(2))
+print(df.head(3)) 
 df.info()
 print(df.describe())
-
 serie = df["ciudad"]
-
 print(serie)
