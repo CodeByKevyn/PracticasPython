@@ -98,5 +98,5 @@ df_prueba = df[(df["poblacion_millones"] > 80) & (df["continente"] == "Asia")]
 print(df_prueba)
 
 print("---")
-import pandas as pd
+
 
